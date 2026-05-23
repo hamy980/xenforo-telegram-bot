@@ -1,0 +1,28 @@
+xenforo:
+  base_url: "https://example.com/community"
+  api_key: "${XF_API_KEY}"
+  webhook_secret: "${XF_WEBHOOK_SECRET}"
+  watch_nodes: []                  # empty = all nodes, or [5, 12]
+  poll_interval_seconds: 60
+  mode: "webhook"                  # "webhook" | "polling" | "both"
+
+telegram:
+  bot_token: "${TG_BOT_TOKEN}"
+  chat_id: "@mychannel"            # or -100XXXXXXXXXX
+  parse_mode: "HTML"
+
+webhook_server:
+  host: "0.0.0.0"
+  port: 8080
+  path: "/webhook/xenforo"
+
+database:
+  path: "bot.db"
+
+message_template: |
+  <b>📌 {title}</b>
+  <i>by {username}</i> · {node_title}
+
+  {excerpt}
+
+  🔗 <a href="{url}">Đọc tiếp</a>
